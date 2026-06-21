@@ -36,9 +36,32 @@ addCustomBtn.addEventListener('click',()=>{
   addCustomInput.value='';
 });
 
-saveBtn.addEventListener('click',()=>{
-  localStorage.setItem('echoForm',JSON.stringify(formQuestions));
-  alert('Formulário salvo!');
+saveBtn.addEventListener('click', async ()=>{
+  if(formQuestions.length === 0) {
+    alert('Selecione ou crie pelo menos uma pergunta para o formulário!');
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/forms', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title: 'Formulário para Cliente',
+        questions: formQuestions
+      })
+    });
+    if(response.ok) {
+      alert('Formulário salvo no servidor com sucesso!');
+    } else {
+      alert('Erro ao salvar formulário no servidor.');
+    }
+  } catch(error) {
+    console.error('Erro de rede ao salvar formulário:', error);
+    // Fallback para localStorage
+    localStorage.setItem('echoForm', JSON.stringify(formQuestions));
+    alert('Servidor indisponível. Formulário salvo localmente (localStorage)!');
+  }
 });
 
 const previewModal=document.getElementById('preview-modal');
@@ -60,7 +83,7 @@ function createAnswerField(q){
             </div>`;
   } else if(q.type==='rating'){
     return `<div class="stars">
-              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
             </div>`;
   }
 }
@@ -86,5 +109,71 @@ previewBtn.addEventListener('click',()=>{
   previewModal.style.display='flex';
 });
 
+// Envio das respostas para o servidor
+const submitBtn = previewModal.querySelector('.submit-btn');
+if (submitBtn) {
+  submitBtn.addEventListener('click', async () => {
+    const answers = {};
+    let rating = 3;
+
+    const previewItems = previewModal.querySelectorAll('.preview-question');
+    if (previewItems.length === 0) {
+      alert('Nenhuma pergunta para responder.');
+      return;
+    }
+
+    previewItems.forEach((item) => {
+      const qText = item.querySelector('h3').textContent;
+      const originalQuestion = formQuestions.find(q => q.text === qText);
+      const qType = originalQuestion ? originalQuestion.type : 'text';
+
+      if (qType === 'text') {
+        const input = item.querySelector('input[type="text"]');
+        answers[qText] = input ? input.value : '';
+      } else if (qType === 'yesno') {
+        const checkedRadio = item.querySelector('input[type="radio"]:checked');
+        answers[qText] = checkedRadio ? checkedRadio.parentNode.textContent.trim() : '';
+      } else if (qType === 'multiple') {
+        const checkedBoxes = Array.from(item.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.parentNode.textContent.trim());
+        answers[qText] = checkedBoxes;
+      } else if (qType === 'rating') {
+        const selectedStars = item.querySelectorAll('.stars span.selected').length;
+        answers[qText] = selectedStars;
+        if (selectedStars > 0) rating = selectedStars;
+      }
+    });
+
+    // Simular departamento do colaborador que respondeu
+    const departments = ["Recursos Humanos", "Tecnologia da Informação", "Financeiro", "Marketing", "Operações"];
+    const randomDept = departments[Math.floor(Math.random() * departments.length)];
+
+    const payload = {
+      formId: 'form-1',
+      userId: 'user-' + Math.floor(Math.random() * 100),
+      department: randomDept,
+      answers: answers,
+      rating: rating
+    };
+
+    try {
+      const response = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.ok) {
+        alert(`Respostas enviadas com sucesso! Simulado como colaborador de: ${randomDept}`);
+        previewModal.style.display = 'none';
+      } else {
+        alert('Erro ao enviar as respostas para o servidor.');
+      }
+    } catch(err) {
+      console.error('Erro ao enviar submissão:', err);
+      alert('Servidor offline. Não foi possível enviar as respostas.');
+    }
+  });
+}
+
 previewClose.addEventListener('click',()=>{previewModal.style.display='none';});
-window.addEventListener('click',e=>{if(e.target===previewModal){previewModal.style.display='none';}});
+window.addEventListener('click',e=>{if(e.target===previewModal){previewModal.style.display='none';}});

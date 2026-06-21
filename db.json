@@ -1,0 +1,85 @@
+{
+  "users": [
+    {"id": "user-1", "name": "Emily", "email": "emily@company.com", "role": "admin", "department": "Recursos Humanos", "status": "online"},
+    {"id": "user-2", "name": "Lucas", "email": "lucas@company.com", "role": "colaborador", "department": "Tecnologia da Informação", "status": "online"},
+    {"id": "user-3", "name": "Mariana", "email": "mariana@company.com", "role": "colaborador", "department": "Financeiro", "status": "online"},
+    {"id": "user-4", "name": "Gabriel", "email": "gabriel@company.com", "role": "colaborador", "department": "Marketing", "status": "online"},
+    {"id": "user-5", "name": "Fernanda", "email": "fernanda@company.com", "role": "colaborador", "department": "Operações", "status": "online"}
+  ],
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "Manutenção Programada",
+      "content": "Sistema ficará indisponível das 22h às 2h.",
+      "date": "22/05/2025",
+      "type": "manutencao",
+      "status": "ativo"
+    },
+    {
+      "id": "ann-2",
+      "title": "Nova Pesquisa de Clima",
+      "content": "Participe da pesquisa até 30/05.",
+      "date": "21/05/2025",
+      "type": "pesquisa",
+      "status": "ativo"
+    },
+    {
+      "id": "ann-3",
+      "title": "Treinamento - ECHO",
+      "content": "Treinamento obrigatório dia 28/05.",
+      "date": "20/05/2025",
+      "type": "treinamento",
+      "status": "ativo"
+    }
+  ],
+  "forms": [
+    {
+      "id": "form-1",
+      "title": "Avaliação de Clima Mensal",
+      "active": true,
+      "questions": [
+        {"id": "q-1", "text": "Você está satisfeito com o serviço?", "type": "text"},
+        {"id": "q-2", "text": "O atendimento foi rápido?", "type": "yesno"},
+        {"id": "q-3", "text": "Você recomendaria a empresa para amigos?", "type": "text"},
+        {"id": "q-4", "text": "A comunicação da empresa é clara?", "type": "multiple"}
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1",
+      "formId": "form-1",
+      "userId": "user-2",
+      "department": "Tecnologia da Informação",
+      "answers": {
+        "q-1": "Muito satisfeito com a infra",
+        "q-2": "Sim",
+        "q-3": "Com certeza",
+        "q-4": ["Opção 1"]
+      },
+      "rating": 4,
+      "submittedAt": "2026-06-21T10:00:00Z"
+    },
+    {
+      "id": "sub-2",
+      "formId": "form-1",
+      "userId": "user-3",
+      "department": "Financeiro",
+      "answers": {
+        "q-1": "Satisfatório",
+        "q-2": "Sim",
+        "q-3": "Sim",
+        "q-4": ["Opção 1", "Opção 2"]
+      },
+      "rating": 3,
+      "submittedAt": "2026-06-21T11:30:00Z"
+    }
+  ],
+  "departmentStats": {
+    "Recursos Humanos": 85,
+    "Tecnologia da Informação": 78,
+    "Financeiro": 65,
+    "Marketing": 58,
+    "Operações": 45
+  }
+}

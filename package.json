@@ -1,0 +1,17 @@
+{
+  "name": "echo2.0",
+  "version": "2.0.0",
+  "description": "Plataforma de Feedback e Comunicação Interna",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

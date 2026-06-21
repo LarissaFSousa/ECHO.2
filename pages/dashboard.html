@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - ECHO 2.0</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Font para melhor estética visual -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/Logo.png" alt="ECHO Logo">
+        <span>ECHO</span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item active">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="feed.html" class="menu-item">
+          <i class="fas fa-bullhorn"></i>
+          <span>Comunicados</span>
+        </a>
+        <a href="empresa.html" class="menu-item">
+          <i class="fas fa-file-alt"></i>
+          <span>Formulários</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fas fa-chart-line"></i>
+          <span>Feedback Match</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fas fa-users"></i>
+          <span>Usuários</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fas fa-file-signature"></i>
+          <span>Relatórios</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="fas fa-cog"></i>
+          <span>Configurações</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="menu-item logout-btn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Sair</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="search-bar">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" placeholder="Buscar no sistema...">
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <i class="far fa-bell"></i>
+            <span class="badge"></span>
+          </div>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <div class="profile-avatar">E</div>
+            <span class="profile-name">Emily</span>
+            <i class="fas fa-chevron-down dropdown-arrow"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Welcome Message -->
+      <section class="welcome-section">
+        <h1>Boa tarde, <span id="user-display-name">Emily</span>!</h1>
+        <p>Aqui está o resumo do que está acontecendo no ECHO hoje.</p>
+      </section>
+
+      <!-- KPI Grid -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i class="fas fa-bullhorn kpi-icon"></i>
+            <span class="kpi-title">Comunicados Ativos</span>
+          </div>
+          <div class="kpi-value" id="kpi-announcements">-</div>
+          <a href="feed.html" class="kpi-link">ver todos</a>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i class="fas fa-file-alt kpi-icon"></i>
+            <span class="kpi-title">Formulários Ativos</span>
+          </div>
+          <div class="kpi-value" id="kpi-forms">-</div>
+          <a href="empresa.html" class="kpi-link">ver todos</a>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i class="fas fa-bullseye kpi-icon"></i>
+            <span class="kpi-title">Feedbacks Hoje</span>
+          </div>
+          <div class="kpi-value" id="kpi-feedbacks">-</div>
+          <a href="#" class="kpi-link">ver todos</a>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <i class="fas fa-users kpi-icon"></i>
+            <span class="kpi-title">Usuários Online</span>
+          </div>
+          <div class="kpi-value" id="kpi-users">-</div>
+          <a href="#" class="kpi-link">ver todos</a>
+        </div>
+      </section>
+
+      <!-- Middle Grid: Recent Announcements and Quick Shortcuts -->
+      <div class="middle-grid">
+        <!-- Recent Announcements -->
+        <div class="dashboard-panel panel-announcements">
+          <div class="panel-header">
+            <h2>Comunicados Recentes</h2>
+            <a href="feed.html" class="panel-link">ver todos</a>
+          </div>
+          <div class="announcements-list" id="announcements-list">
+            <!-- Dynamic items go here -->
+            <div class="loading-spinner">Carregando...</div>
+          </div>
+        </div>
+
+        <!-- Quick Shortcuts -->
+        <div class="dashboard-panel panel-shortcuts">
+          <div class="panel-header">
+            <h2>Atalhos Rápidos</h2>
+          </div>
+          <div class="shortcuts-list">
+            <a href="feed.html" class="shortcut-item">
+              <div class="shortcut-left">
+                <i class="fas fa-bullhorn shortcut-icon"></i>
+                <span>Novo Comunicado</span>
+              </div>
+              <i class="fas fa-chevron-right shortcut-chevron"></i>
+            </a>
+            <a href="empresa.html" class="shortcut-item">
+              <div class="shortcut-left">
+                <i class="fas fa-file-medical shortcut-icon"></i>
+                <span>Criar Formulário</span>
+              </div>
+              <i class="fas fa-chevron-right shortcut-chevron"></i>
+            </a>
+            <a href="feed.html" class="shortcut-item">
+              <div class="shortcut-left">
+                <i class="fas fa-comments shortcut-icon"></i>
+                <span>Ver Feedbacks</span>
+              </div>
+              <i class="fas fa-chevron-right shortcut-chevron"></i>
+            </a>
+            <a href="#" class="shortcut-item">
+              <div class="shortcut-left">
+                <i class="fas fa-chart-bar shortcut-icon"></i>
+                <span>Gerar Relatório</span>
+              </div>
+              <i class="fas fa-chevron-right shortcut-chevron"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Panel: Feedback Match -->
+      <section class="dashboard-panel panel-feedback-match">
+        <div class="feedback-match-content">
+          <!-- Department Progress Bars -->
+          <div class="department-match">
+            <h2>Feedback Match - Departamentos</h2>
+            <div class="department-list" id="department-list">
+              <!-- Dynamic bars go here -->
+              <div class="loading-spinner">Carregando...</div>
+            </div>
+          </div>
+
+          <!-- General Match Circle -->
+          <div class="general-match-card">
+            <div class="chart-container">
+              <svg viewBox="0 0 100 100" class="donut-chart">
+                <circle class="donut-ring" cx="50" cy="50" r="40" fill="transparent" stroke="#f0f2f5" stroke-width="8"></circle>
+                <circle class="donut-segment" id="donut-segment" cx="50" cy="50" r="40" fill="transparent" stroke="#7C3DED" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+              </svg>
+              <div class="donut-text" id="donut-percentage">72%</div>
+            </div>
+            <div class="general-match-info">
+              <h3>Match Geral</h3>
+              <p class="match-comparison"><span class="trend-up">+8%</span> vs mês passado</p>
+              <button class="btn-details">Ver detalhes</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

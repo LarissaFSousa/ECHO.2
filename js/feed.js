@@ -230,7 +230,62 @@ sortSelect.addEventListener('change',updateFeed);
 
 filterSelect.addEventListener('change',updateFeed);
 
-updateFeed();
+async function loadSubmissionsAndInit() {
+  try {
+    const response = await fetch('/api/submissions');
+    if (response.ok) {
+      const submissions = await response.json();
+      submissions.forEach(sub => {
+        // Encontrar as respostas de texto para colocar como comentários
+        const comments = [];
+        if (sub.answers) {
+          Object.entries(sub.answers).forEach(([q, ans]) => {
+            if (typeof ans === 'string' && ans.trim().length > 0 && ans !== 'Sim' && ans !== 'Não') {
+              comments.push(`${q}: "${ans}"`);
+            } else if (Array.isArray(ans) && ans.length > 0) {
+              comments.push(`${q}: [${ans.join(', ')}]`);
+            }
+          });
+        }
+        
+        // Mapear rating para status e prioridade
+        let status = 'green';
+        let priority = 'Baixa';
+        let type = 'Positivo';
+        if (sub.rating <= 2) {
+          status = 'red';
+          priority = 'Alta';
+          type = 'Negativo';
+        } else if (sub.rating === 3) {
+          status = 'yellow';
+          priority = 'Média';
+          type = 'Neutro';
+        }
+
+        // Adicionar no início do feed
+        feedbacks.unshift({
+          title: `Feedback: ${sub.department}`,
+          count: 1,
+          status: status,
+          comments: comments.length > 0 ? comments : ["Respostas registradas com sucesso."],
+          stats: `1 pessoa do departamento ${sub.department} respondeu.`,
+          suggestions: "Verificar com o time se há ajustes necessários.",
+          profiles: sub.department,
+          date: new Date(sub.submittedAt).toLocaleDateString('pt-BR'),
+          type: type,
+          priority: priority,
+          history: "Resposta de formulário integrada.",
+          summary: "Avaliação do colaborador."
+        });
+      });
+    }
+  } catch (err) {
+    console.error("Erro ao carregar submissões:", err);
+  }
+  updateFeed();
+}
+
+loadSubmissionsAndInit();
 
 document.getElementById('close-panel')
 .addEventListener('click',()=>{
